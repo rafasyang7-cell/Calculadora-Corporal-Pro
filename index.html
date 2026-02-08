@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Corporal Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <main id="main-wrapper">
+        <section id="img-container">
+            <img src="assets/images/foto.svg" alt="Ilustração Corporal" id="main-img">
+        </section>
+
+        <div id="content-container">
+            <section id="calculator">
+                <form id="form">
+                    <h1 id="title">Cálculo Corporal</h1>
+
+                    <div class="input-group">
+                        <div class="input-box">
+                            <label>Peso (Kg)</label>
+                            <div class="input-field">
+                                <i class="fa-solid fa-weight-scale"></i>
+                                <input type="number" id="weight" step="0.1" required placeholder="00.0">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <label>Altura (m)</label>
+                            <div class="input-field">
+                                <i class="fa-solid fa-ruler"></i>
+                                <input type="number" id="height" step="0.01" required placeholder="0.00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-box">
+                            <label>Idade</label>
+                            <div class="input-field">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                <input type="number" id="age" required placeholder="25">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <label>Gênero</label>
+                            <div class="input-field select-field">
+                                <i class="fa-solid fa-venus-mars"></i>
+                                <select id="gender">
+                                    <option value="male">Masculino</option>
+                                    <option value="female">Feminino</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Nível de Atividade</label>
+                        <div class="input-field select-field">
+                            <i class="fa-solid fa-bolt"></i>
+                            <select id="activity">
+                                <option value="1.2">Sedentário</option>
+                                <option value="1.375">Leve</option>
+                                <option value="1.55">Moderado</option>
+                                <option value="1.725">Intenso</option>
+                                <option value="1.9">Atleta</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="calculate" type="submit">Calcular Tudo</button>
+                </form>
+            </section>
+
+            <div id="results-wrapper" class="hidden">
+
+                <div id="health-feedback" class="feedback-container">
+                    <p id="feedback-message"></p>
+                    <a id="maps-link" href="" target="_blank" class="hidden">
+                        <button class="maps-btn">
+                            <i class="fa-solid fa-location-dot"></i> Nutricionistas Perto de Mim
+                        </button>
+                    </a>
+                </div>
+
+                <div class="results-row">
+                    <div class="big-card">
+                        <span class="label">IMC</span>
+                        <span id="bmi-value" class="value">--</span>
+                        <p id="description" class="status">--</p>
+                    </div>
+                    <div class="big-card">
+                        <span class="label">Peso Ideal</span>
+                        <span id="ideal-value" class="value">--</span>
+                        <small>Meta Saudável (IMC 22)</small>
+                    </div>
+                    <div class="big-card highlight">
+                        <span class="label">GET / VET</span>
+                        <span id="get-value" class="value">--</span>
+                        <small>Kcal por dia</small>
+                    </div>
+                    <div class="big-card">
+                        <span class="label">Atividade</span>
+                        <span id="activity-text" class="status">--</span>
+                        <p class="label" style="margin-top: 10px; font-size: 0.6rem;">Perfil Selecionado</p>
+                    </div>
+                </div>
+
+                <div id="summary-box">
+                    <h3>O que significam esses números?</h3>
+                    <div class="summary-content">
+                        <p><strong>IMC:</strong> Indica se o seu peso está adequado para sua altura.</p>
+                        <p><strong>Peso Ideal:</strong> O peso onde seu corpo atinge o equilíbrio de saúde.</p>
+                        <p><strong>GET/VET:</strong> Calorias que você queima por dia para manter o peso atual.</p>
+                        <p><strong>Atividade:</strong> Como sua rotina influencia sua queima calórica.</p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="download-btn" onclick="downloadPDF()">
+                        <i class="fa-solid fa-file-pdf"></i> Baixar PDF
+                    </button>
+                    <button class="secondary-btn" onclick="resetPage()">Refazer</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="signature">
+        <div class="divider"></div>
+        <p>Desenvolvido por <span>Rafaela Syang</span></p>
+        <div class="social-links">
+            <a href="mailto:rafasyang7@gmail.com" class="social-item" title="E-mail">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/rafaela-syang-80185b272/" target="_blank" class="social-item"
+                title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/rafasyang7-cell" target="_blank" class="social-item" title="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

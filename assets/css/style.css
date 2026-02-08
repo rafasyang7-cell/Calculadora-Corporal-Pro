@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #0c0c0c;
+    color: #fff;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+#main-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    width: 100%;
+    max-width: 1200px;
+    justify-content: center;
+    flex: 1;
+}
+
+#img-container {
+    transition: transform 0.8s ease, opacity 0.6s;
+}
+
+#img-container.slide-away {
+    transform: translateX(-120%);
+    opacity: 0;
+    position: absolute;
+}
+
+#img-container img {
+    width: 28rem;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.8));
+}
+
+#calculator {
+    background: #161616;
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    border: 1px solid #222;
+}
+
+#title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: #6a88fd;
+    text-align: center;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+}
+
+.input-box {
+    flex: 1;
+    margin-bottom: 15px;
+}
+
+.input-box label {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.input-field {
+    display: flex;
+    align-items: center;
+    background: #222;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px solid #333;
+    position: relative;
+}
+
+.input-field i {
+    color: #6a88fd;
+    margin-right: 12px;
+}
+
+.input-field input,
+.input-field select {
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 100%;
+    outline: none;
+}
+
+.input-field select option {
+    background-color: #1a1a1a;
+    color: #fff;
+}
+
+.select-field::after {
+    content: '\f0d7';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 15px;
+    color: #6a88fd;
+    pointer-events: none;
+}
+
+.input-field select {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+#calculate {
+    width: 100%;
+    background: #6a88fd;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    color: #000;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+#calculate:hover {
+    background: #5573e6;
+}
+
+.feedback-container {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.congrats {
+    color: #4db85f;
+    font-weight: 600;
+}
+
+.warning {
+    color: #ffcc00;
+}
+
+.maps-btn {
+    background: #4285F4;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.results-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.big-card {
+    background: #161616;
+    width: 220px;
+    height: 220px;
+    border-radius: 25px;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.big-card.highlight {
+    border-color: #6a88fd;
+    background: rgba(106, 136, 253, 0.1);
+}
+
+.value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #4db85f;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.label {
+    color: #6a88fd;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+#summary-box {
+    background: #161616;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px auto;
+    max-width: 940px;
+    border: 1px solid #222;
+    box-shadow: 5px 5px 15px #080808, -2px -2px 10px #1e1e1e;
+}
+
+#summary-box h3 {
+    color: #6a88fd;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.summary-content p {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.download-btn {
+    background: #4db85f;
+    color: #000;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid #444;
+    color: #aaa;
+    padding: 12px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#signature {
+    width: 100%;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+}
+
+#signature .divider {
+    height: 1px;
+    width: 200px;
+    background: linear-gradient(90deg, transparent, #6a88fd, transparent);
+    margin: 0 auto 20px;
+}
+
+#signature p {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+#signature p span {
+    color: #6a88fd;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.social-item {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #161616;
+    color: #6a88fd;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 6px 6px 12px #050505, -3px -3px 8px #252525;
+}
+
+.social-item:hover {
+    color: #fff;
+    box-shadow: inset 4px 4px 8px #050505, inset -4px -4px 8px #252525;
+    transform: translateY(2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    #main-wrapper {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    #img-container img {
+        width: 18rem;
+    }
+
+    .big-card {
+        width: 45%;
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    #calculator {
+        padding: 1.5rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .value {
+        font-size: clamp(1.6rem, 9vw, 2.2rem);
+        line-height: 1.1;
+    }
+
+    .results-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .big-card {
+        width: 100% !important;
+        height: auto;
+        min-height: 160px;
+        padding: 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .download-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+    #summary-box {
+        padding: 15px;
+    }
+}
